@@ -34,8 +34,8 @@ describe("getAvailableVersions", () => {
 
     test("non-empty data but no matching versions", () => {
       const data = {
-        "v8.0": {},
         "v8.1": {},
+        "v9.0": {},
       } as unknown as ComputedData;
 
       expect(() => getAvailableVersions(data)).toThrow(
@@ -84,8 +84,8 @@ describe("getDataValues", () => {
 
     test("non-empty data but no matching versions", () => {
       const data = {
-        "v8.0": {},
         "v8.1": {},
+        "v9.0": {},
       } as unknown as ComputedData;
 
       expect(() => getDataValues(data)).toThrow(

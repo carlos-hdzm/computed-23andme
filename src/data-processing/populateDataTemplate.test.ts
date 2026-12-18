@@ -143,6 +143,50 @@ describe("populateDataTemplate", () => {
           regions: {},
         },
       },
+      "v8.0": {
+        50: {
+          chromosomes: {
+            autosomal: [],
+            sex: [[], []],
+          },
+          regions: {},
+        },
+        60: {
+          chromosomes: {
+            autosomal: [],
+            sex: [[], []],
+          },
+          regions: {},
+        },
+        70: {
+          chromosomes: {
+            autosomal: [],
+            sex: [[], []],
+          },
+          regions: {},
+        },
+        80: {
+          chromosomes: {
+            autosomal: [],
+            sex: [[], []],
+          },
+          regions: {},
+        },
+        90: {
+          chromosomes: {
+            autosomal: [],
+            sex: [[], []],
+          },
+          regions: {},
+        },
+        mostLikely: {
+          chromosomes: {
+            autosomal: [],
+            sex: [[], []],
+          },
+          regions: {},
+        },
+      },
     } as unknown as ComputedData<
       ChromosomeHaplotypeNoSplit,
       UnsortedRegionsEntry
@@ -182,6 +226,16 @@ describe("populateDataTemplate", () => {
         name: "invalid_label_format",
         data: "test-data-5",
       },
+      {
+        label: "test-label-6",
+        name: "ap3_78_populations:segments_80_percent_confidence",
+        data: "test-data-6",
+      },
+      {
+        label: "test-label-7",
+        name: "ap3_78_populations:proportions_90_percent_confidence",
+        data: "test-data-7",
+      },
     ] as Pick<ComputedDataEntry, "label" | "name" | "data">[];
 
     populateSegmentDataSpy.mockImplementation(vi.fn());
@@ -191,7 +245,7 @@ describe("populateDataTemplate", () => {
 
     populateDataTemplate(computedData as ComputedDataEntry[]);
 
-    expect(populateSegmentDataSpy).toHaveBeenCalledTimes(2);
+    expect(populateSegmentDataSpy).toHaveBeenCalledTimes(3);
     expect(populateSegmentDataSpy).toHaveBeenCalledWith(
       computedData[0].label,
       dataTemplate["v5.2"]![50] as ConfidenceEntry<
@@ -208,8 +262,16 @@ describe("populateDataTemplate", () => {
       >,
       computedData[2].data,
     );
+    expect(populateSegmentDataSpy).toHaveBeenCalledWith(
+      computedData[5].label,
+      dataTemplate["v8.0"]![80] as ConfidenceEntry<
+        ChromosomeHaplotypeNoSplit,
+        UnsortedRegionsEntry
+      >,
+      computedData[5].data,
+    );
 
-    expect(populateProportionDataSpy).toHaveBeenCalledTimes(2);
+    expect(populateProportionDataSpy).toHaveBeenCalledTimes(3);
     expect(populateProportionDataSpy).toHaveBeenCalledWith(
       computedData[1].label,
       dataTemplate["v5.9"]![60] as ConfidenceEntry<
@@ -225,6 +287,14 @@ describe("populateDataTemplate", () => {
         UnsortedRegionsEntry
       >,
       computedData[3].data,
+    );
+    expect(populateProportionDataSpy).toHaveBeenCalledWith(
+      computedData[6].label,
+      dataTemplate["v8.0"]![90] as ConfidenceEntry<
+        ChromosomeHaplotypeNoSplit,
+        UnsortedRegionsEntry
+      >,
+      computedData[6].data,
     );
   });
 });
