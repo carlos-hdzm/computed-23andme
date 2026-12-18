@@ -51,5 +51,7 @@ export const createDataTemplate = <
   dataTemplate['v5.9'] = createVersionTemplate();
   dataTemplate['v7.0'] = Object.assign(Object.create(null), createVersionTemplate());
   dataTemplate['v7.0'].mostLikely = createConfidenceEntryTemplate();
+  dataTemplate['v8.0'] = Object.assign(Object.create(null), createVersionTemplate());
+  dataTemplate['v8.0'].mostLikely = createConfidenceEntryTemplate();
   return dataTemplate;
 };

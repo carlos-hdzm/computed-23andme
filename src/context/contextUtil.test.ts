@@ -17,7 +17,7 @@ describe("getAvailableVersions", () => {
     const data = {
       "v5.2": {},
       "v5.9": {},
-      "v8.0": {},
+      "v9.0": {}, // v9.0 is not in versionValues, so it should be ignored
     } as unknown as ComputedData;
 
     expect(getAvailableVersions(data)).toEqual(["v5.2", "v5.9"]);
@@ -63,7 +63,7 @@ describe("getDataValues", () => {
     const data = {
       "v5.2": {},
       "v5.9": {},
-      "v8.0": {}, // v8.0 is not in versionValues, so it should be ignored
+      "v9.0": {}, // v9.0 is not in versionValues, so it should be ignored
     } as unknown as ComputedData;
 
     expect(getDataValues(data)).toEqual({

@@ -7,7 +7,7 @@ const getSampleContextData = async () => {
     };
 
   return {
-    version: "v7.0",
+    version: "v8.0",
     confidence: "mostLikely",
     data: sampleData,
     highlight: "",

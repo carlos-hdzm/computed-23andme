@@ -28,6 +28,7 @@ export type ComputedData<
   'v5.2'?: ComputedDataV5Entry<T, U>
   'v5.9'?: ComputedDataV5Entry<T, U>
   'v7.0'?: ComputedDataV7Entry<T, U>
+  'v8.0'?: ComputedDataV7Entry<T, U>
 }
 
 export type ModelVersion = typeof versionValues[number]

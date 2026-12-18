@@ -84,6 +84,12 @@ vi.mock(import("./regionParsing.ts"), () => ({
         label: "Region 4.2",
       },
     },
+    "v8.0": {
+      world: {
+        depth: 0,
+        label: "World",
+      },
+    },
   } as RegionParentMap,
 }));
 

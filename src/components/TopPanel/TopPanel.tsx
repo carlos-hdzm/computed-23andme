@@ -48,7 +48,7 @@ const TopPanel: React.FC<TopPanelProps> = ({
 
   const handleVersionChange = useCallback(
     ({ target: { value } }: ChangeEvent<ModelVersion>) => {
-      if (value !== "v7.0" && confidence === "mostLikely") {
+      if (value !== "v7.0" && value !== "v8.0" && confidence === "mostLikely") {
         dispatch(contextActions.setConfidence(50));
       }
       dispatch(contextActions.setVersion(value));

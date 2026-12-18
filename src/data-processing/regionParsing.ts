@@ -5,6 +5,7 @@ const regionMap = {
   'v5.2': {},
   'v5.9': {},
   'v7.0': {},
+  'v8.0': {},
 } as RegionParentMap;
 
 const parseRegions = (currentRegion: Region, regionMapVersion: RegionParentMapVersion, ancestorRegions?: string[]): void => {

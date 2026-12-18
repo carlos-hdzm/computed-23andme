@@ -16,7 +16,7 @@ type ContextDataV5 = {
 }
 
 type ContextDataV7 = {
-  version: keyof ComputedData & ('v7.0')
+  version: keyof ComputedData & ('v7.0' | 'v8.0')
   confidence: keyof ComputedDataV7Entry<ChromosomeHaplotypeSplit>
 }
 

@@ -1,40 +1,47 @@
 import type { AutosomalChromosomesKey, ProportionsEntry } from ".";
 
 type NameRegExMatchType = RegExpMatchArray & {
-  3: 'segments' | 'proportions' // type
+  4: 'segments' | 'proportions' // type
 }
 
 type NameRegExMatchGreedy = {
-  4: 'greedy_path_to_leaf' // greedy path
+  5: 'greedy_path_to_leaf' // greedy path
 }
 
 type NameRegExMatchConfValue = {
-  4: '50_percent_confidence'
-  5: '50'
+  5: '50_percent_confidence'
+  6: '50'
 } | {
-  4: '60_percent_confidence'
-  5: '60'
+  5: '60_percent_confidence'
+  6: '60'
 } | {
-  4: '70_percent_confidence'
-  5: '70'
+  5: '70_percent_confidence'
+  6: '70'
 } | {
-  4: '80_percent_confidence'
-  5: '80'
+  5: '80_percent_confidence'
+  6: '80'
 } | {
-  4: '90_percent_confidence'
-  5: '90'
+  5: '90_percent_confidence'
+  6: '90'
 }
 
 type NameRegExMatchV5 = {
-  1: '45' // smoother version 45
-  2: 'v2' | undefined
+  1: '2_smoother' // AP version
+  2: '45' // smoother version 45
+  3: 'v2' | undefined
 } & NameRegExMatchType & NameRegExMatchConfValue
 
 type NameRegExMatchV7 = {
-  1: '78' // smoother version 78
+  1: '2_smoother' // AP version
+  2: '78' // smoother version 78
 } & NameRegExMatchType & (NameRegExMatchConfValue | NameRegExMatchGreedy)
 
-export type NameRegExMatch = NameRegExMatchV5 | NameRegExMatchV7
+type NameRegExMatchV8 = {
+  1: '3' // AP version
+  2: '78' // smoother version 78
+} & NameRegExMatchType & (NameRegExMatchConfValue | NameRegExMatchGreedy)
+
+export type NameRegExMatch = NameRegExMatchV5 | NameRegExMatchV7 | NameRegExMatchV8
 
 export type ChromosomeNumber = AutosomalChromosomesKey | 'X-npar';
 
