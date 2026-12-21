@@ -11,6 +11,7 @@ import FileError from "../FileError/FileError";
 import SampleData from "../SampleData/SampleData";
 import { useFileUpload } from "../../context/FileUploadContext";
 import type { MainPanelViewType } from "../../types";
+import PendingState from "../PendingState/PendingState";
 
 export type MainPanelProps = {
   mainPanelView: MainPanelViewType
@@ -41,6 +42,7 @@ const MainPanel: React.FC<MainPanelProps> = ({ mainPanelView }) => {
           <ChromosomeViewer panelHidden={!(!isMobile || mainPanelView === "chromosomes")} />
         </>
       )}
+      {isPending && <PendingState />}
       {isInitial && <FileSelector />}
       {error && <FileError />}
       {(isInitial || error) && <SampleData />}

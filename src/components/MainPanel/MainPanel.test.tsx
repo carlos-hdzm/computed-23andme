@@ -120,17 +120,20 @@ describe("MainPanel", () => {
       .toHaveClass("main-panel", "initial-panel", { exact: true });
   });
 
-  test("adds pending-panel class when in pending state", async () => {
+  test("adds pending-panel class and content when in pending state", async () => {
     mockUseFileUploadState({
       isInitial: false,
       isPending: true,
     });
 
-    const { getByTestId } = await renderComponent();
+    const { getByTestId, getByText } = await renderComponent();
 
     await expect
       .element(getByTestId("main-panel"))
       .toHaveClass("main-panel", "pending-panel", { exact: true });
+    await expect
+      .element(getByText("Processing..."))
+      .toBeInTheDocument();
   });
 
   test("renders error message and SampleData on error", async () => {
