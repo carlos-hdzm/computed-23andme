@@ -1,10 +1,25 @@
 # Change Log
 
+## 1.1.0 - December 21, 2026
+
+### Package updates
+- Vitest (v4.1.4 -> v5.1.2)
+- ESLint (v9.39.4 -> v10.17.0)
+
+### Added
+
+- Support for Ancestry Composition v8.0.
+- Pending screen while the data is processing.
+
+### Modified
+
+- Changed page title.
+
 ## 1.0.4 - October 16, 2026
 
 ### Modified
 
-- Load sample data on demand
+- Load sample data on demand.
 - **Security**
   - Various package versions bumped.
 

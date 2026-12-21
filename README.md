@@ -34,7 +34,7 @@ The data from the JSON is processed in layers:
 4. Regions are nested as per 23andMe's hierarchy.
 5. Regions are sorted in a similar fashion to 23andMe's display: broad and unassigned categories last, larger percentages first.
 
-The Computed Data file also often contains information for several of 23andMe's algorithm versions (for example, recent downloads might contain data for v5.2, v5.9, and v7.0 ethnicity estimates). These versions and their corresponding confidence thresholds become selectable options in a dropdown at the top of the page.
+The Computed Data file also often contains information for several of 23andMe's algorithm versions (for example, recent downloads might contain data for v5.2, v5.9, v7.0, and v8.0 ethnicity estimates). These versions and their corresponding confidence thresholds become selectable options in a dropdown at the top of the page.
 
 If a user doesn't want to provide their own Computed Data, or doesn't have one (for example, if they haven't tested with 23andMe), they can see the functionality of the project with sample data.
 
