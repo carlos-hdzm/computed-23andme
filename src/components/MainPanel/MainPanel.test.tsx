@@ -15,6 +15,7 @@ vi.mock(
         v5_2: "v5_2",
         v5_9: "v5_9",
         v7_0: "v7_0",
+        v8_0: "v8_0",
       },
     }) as unknown as typeof import("../../styles/regions.module.less"),
 );
@@ -40,24 +41,29 @@ vi.mock(import("../../context/FileUploadContext"), { spy: true });
 const TestComponentWithDispatch = () => {
   const dispatch = useContext(AppDispatchContext);
 
-  const dispatch1 = () => {
+  const dispatch_v5_2 = () => {
     dispatch(contextActions.setVersion("v5.2"));
   };
 
-  const dispatch2 = () => {
+  const dispatch_v5_9 = () => {
     dispatch(contextActions.setVersion("v5.9"));
   };
 
-  const dispatch3 = () => {
+  const dispatch_v7_0 = () => {
     dispatch(contextActions.setVersion("v7.0"));
+  };
+
+  const dispatch_v8_0 = () => {
+    dispatch(contextActions.setVersion("v8.0"));
   };
 
   return (
     <>
       <MainPanel mainPanelView="regions" />
-      <button data-testid="dispatch-1" onClick={dispatch1} />
-      <button data-testid="dispatch-2" onClick={dispatch2} />
-      <button data-testid="dispatch-3" onClick={dispatch3} />
+      <button data-testid="dispatch-v5_2" onClick={dispatch_v5_2} />
+      <button data-testid="dispatch-v5_9" onClick={dispatch_v5_9} />
+      <button data-testid="dispatch-v7_0" onClick={dispatch_v7_0} />
+      <button data-testid="dispatch-v8_0" onClick={dispatch_v8_0} />
     </>
   );
 };
@@ -168,21 +174,27 @@ describe("MainPanel", () => {
     const { getByTestId } = await renderComponent();
 
     // Change version to v5.2
-    await getByTestId("dispatch-1").click();
+    await getByTestId("dispatch-v5_2").click();
     await expect
       .element(getByTestId("main-panel"))
       .toHaveClass("main-panel", "v5_2", { exact: true });
 
     // Change version to v5.9
-    await getByTestId("dispatch-2").click();
+    await getByTestId("dispatch-v5_9").click();
     await expect
       .element(getByTestId("main-panel"))
       .toHaveClass("main-panel", "v5_9", { exact: true });
 
     // Change version to v7.0
-    await getByTestId("dispatch-3").click();
+    await getByTestId("dispatch-v7_0").click();
     await expect
       .element(getByTestId("main-panel"))
       .toHaveClass("main-panel", "v7_0", { exact: true });
+
+    // Change version to v8.0
+    await getByTestId("dispatch-v8_0").click();
+    await expect
+      .element(getByTestId("main-panel"))
+      .toHaveClass("main-panel", "v8_0", { exact: true });
   });
 });
