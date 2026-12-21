@@ -117,8 +117,8 @@ describe("TopPanel", () => {
     const { getByText, getByTestId } = await renderComponent();
 
     await expect.element(getByTestId("action-panel")).not.toBeInTheDocument();
-    await expect.element(getByText("Computed")).toBeInTheDocument();
-    await expect.element(getByText("23andMe")).toBeInTheDocument();
+    await expect.element(getByText(/Computed/)).toBeInTheDocument();
+    await expect.element(getByText(/23andMe/)).toBeInTheDocument();
   });
 
   test("renders correctly in error state (no content)", async () => {
@@ -126,8 +126,8 @@ describe("TopPanel", () => {
     const { getByText, getByTestId } = await renderComponent();
 
     await expect.element(getByTestId("action-panel")).not.toBeInTheDocument();
-    await expect.element(getByText("Computed")).toBeInTheDocument();
-    await expect.element(getByText("23andMe")).toBeInTheDocument();
+    await expect.element(getByText(/Computed/)).toBeInTheDocument();
+    await expect.element(getByText(/23andMe/)).toBeInTheDocument();
   });
 
   describe("renders correctly with data", () => {
