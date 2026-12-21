@@ -21,6 +21,7 @@ export default defineConfig({
     },
   },
   build: {
-    minify: false,
+    minify: "oxc",
+    sourcemap: false,
   },
 })

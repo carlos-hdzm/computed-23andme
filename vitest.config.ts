@@ -30,6 +30,7 @@ export default defineConfig({
           include: [
             "src/data-processing/**/*.test.ts",
             "src/context/**/*.test.ts",
+            "src/util/**/*.test.ts",
           ],
           environment: "node",
         },

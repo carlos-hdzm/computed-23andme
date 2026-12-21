@@ -12,6 +12,7 @@ import {
 import type { ComputedData, DataAction } from "../../types";
 import getSampleContextData from "../sample-data";
 import contextActions from "../actions";
+import errorLogger from "../../util/error-logger";
 
 type UseFileUploadProps<T> = {
   processData?: (csvStr: string) => Promise<T>;
@@ -58,14 +59,14 @@ const useFileUpload = <T extends ComputedData>({
               setIsDone(true);
             })
             .catch((err: Error) => {
-              setError(
+              const loggedError = 
                 err
                   ? err
                   : /* v8 ignore next -- @preserve */ new Error(
                       "Unknown error processing data",
-                    ),
-              );
-              console.error("Error processing data");
+                    );
+              setError(loggedError);
+              errorLogger("Error processing data", loggedError);
             })
             .finally(() => {
               setIsPending(false);
@@ -73,24 +74,24 @@ const useFileUpload = <T extends ComputedData>({
 
           setIsPending(true);
         } catch (err) {
-          setError(
+          const loggedError =
             err
               ? (err as Error)
               : /* v8 ignore next -- @preserve */ new Error(
                   "Unknown error reading file",
-                ),
-          );
+                );
+          setError(loggedError);
           setIsPending(false);
-          console.error("Error processing file");
+          errorLogger("Error processing file", loggedError);
         }
       };
       reader.onerror = (event) => {
-        setError(
+        const loggedError =
           (event.target?.error as Error) ||
-            new Error("Unknown error reading file"),
-        );
+            new Error("Unknown error reading file");
+        setError(loggedError);
         setIsPending(false);
-        console.error("Error reading file");
+        errorLogger("Error processing file", loggedError);
       };
 
       reader.readAsText(file);
@@ -120,14 +121,14 @@ const useFileUpload = <T extends ComputedData>({
             if (error) setError(null);
           })
           .catch((err: Error) => {
-            setError(
+            const loggedError =
               err
                 ? err
                 : /* v8 ignore next -- @preserve */ new Error(
                     "Unknown error setting sample data",
-                  ),
-            );
-            console.error("Error setting sample data");
+                  );
+            setError(loggedError);
+            errorLogger("Error setting sample data", loggedError);
           })
           .finally(() => {
             setIsPending(false);
@@ -135,15 +136,15 @@ const useFileUpload = <T extends ComputedData>({
 
         setIsPending(true);
       } catch (err) {
-        setError(
+        const loggedError =
           err
             ? (err as Error)
             : /* v8 ignore next -- @preserve */ new Error(
                 "Unknown error setting sample data",
-              ),
-        );
+              );
+        setError(loggedError);
         setIsPending(false);
-        console.error("Error setting sample data");
+        errorLogger("Error setting sample data", loggedError);
       }
     },
     [setIsInitial, setIsPending, setError, setIsDone, setIsSampleData, error],
